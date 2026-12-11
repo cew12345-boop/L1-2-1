@@ -1,0 +1,3061 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>圖1-2-1 認識圖書館資源的分類方法｜互動自學冒險</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ebe0f7;
+      --tertiary: #0096cc;
+      --tertiary-soft: #dff4fc;
+      --error: #c53030;
+      --error-container: #fdeaea;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Semantic */
+      --positive: #197246;
+      --positive-container: #ddf5e8;
+      --on-positive-container: #114c2e;
+      --warning: #9e4b00;
+      --warning-container: #fff1dc;
+      --on-warning-container: #663000;
+      --focus: #c2207f;
+
+      /* Sticker accents for books & shelves */
+      --spine-plum: #513248;
+      --spine-grape: #6d4798;
+      --spine-pink: #b61d76;
+      --spine-sky: #007aa8;
+      --spine-amber: #b85800;
+      --spine-green: #22784d;
+      --shelf-wood: #eadbe9;
+      --shelf-ledge: #d5bed8;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-body: 'DM Sans', 'Noto Sans TC', sans-serif;
+      --font-label: 'DM Sans', 'Noto Sans TC', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.28);
+      --shadow-positive: 0 4px 16px rgb(25 114 70 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.15rem, 1.4rem + 3vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    img, svg { display: block; max-width: 100%; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: 0;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .num-tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticker Pills & Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      line-height: 1.4;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      line-height: 1.4;
+    }
+    .tag-positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .tag-warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      box-shadow: var(--shadow-sky-deep);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .hero-visual {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      width: 100%;
+    }
+
+    .goal-pill-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .goal-pill-card strong {
+      color: var(--primary);
+      font-size: var(--label-size);
+    }
+
+    /* Level Tracker Strip */
+    .tracker-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .tracker-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    .level-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .level-jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .level-jump-pill:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+
+    .level-jump-pill.is-done {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    /* Section / Level Structure */
+    .level-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .level-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .level-header-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+
+    .level-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .level-status-pill.is-complete {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    /* Level 1 Interactive Bookshelf Comparison */
+    .level1-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .shelf-demo-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .segmented-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .demo-shelf-rack {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mini-book-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border: none;
+      text-align: left;
+      min-height: 76px;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .mini-book-card:hover { transform: var(--lift); }
+    .mini-book-card.is-target {
+      background: var(--positive-container);
+      box-shadow: var(--shadow-positive);
+    }
+    .mini-book-card.is-messy {
+      transform: rotate(-2deg);
+    }
+    .mini-book-card.is-messy:nth-child(even) {
+      transform: rotate(2.5deg);
+    }
+
+    .mini-book-code {
+      font-weight: 900;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .mini-book-title {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    /* Levels 2 & 3: 10 Classes Story Cards */
+    .story-explorer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .class-tabs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .class-pill-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 72px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: none;
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-sky);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .class-pill-btn:nth-child(3n+2) { box-shadow: var(--shadow-grape); }
+    .class-pill-btn:nth-child(3n+3) { box-shadow: var(--shadow-pink); }
+    .class-pill-btn:hover { transform: var(--lift); }
+    .class-pill-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .class-pill-btn.is-active .class-pill-num,
+    .class-pill-btn.is-active .class-pill-name {
+      color: var(--on-primary);
+    }
+
+    .class-pill-num {
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .class-pill-name {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .story-detail-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .story-icon-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 132px;
+      text-align: center;
+    }
+
+    .story-code-big {
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--primary);
+    }
+
+    .story-detail-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .story-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Level 4: Rhyme Board */
+    .rhyme-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .rhyme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .rhyme-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md);
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 68px;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .rhyme-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .rhyme-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .rhyme-card:hover { transform: var(--lift); }
+    .rhyme-card.is-playing {
+      background: var(--tertiary-soft);
+      box-shadow: var(--shadow-sky-deep);
+    }
+
+    .rhyme-digit {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: var(--subhead-size);
+    }
+    .rhyme-card:nth-child(even) .rhyme-digit {
+      background: var(--secondary);
+    }
+
+    .rhyme-text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .rhyme-lead {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .rhyme-keyword {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    .rhyme-keyword.is-masked {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* Level 5: Call Number Decoder */
+    .decoder-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .decoder-digits-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .code-part-btn {
+      min-height: 64px;
+      min-width: 72px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 900;
+      font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+      box-shadow: var(--shadow-grape);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .code-part-btn:hover { transform: var(--pop-scale); }
+    .code-part-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .code-dot-sep {
+      font-weight: 900;
+      font-size: 2rem;
+      color: var(--secondary);
+      padding: 0 var(--space-xs);
+    }
+
+    .decoder-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .decoder-step-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .decoder-step-box.is-highlighted {
+      background: var(--primary-container);
+      transform: var(--lift);
+    }
+
+    /* Level 6: Clickable Book Label (4 Elements) */
+    .label-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .book-spine-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .book-spine-visual {
+      width: 154px;
+      background: var(--spine-grape);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-sm);
+      box-shadow: var(--shadow-grape-deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 310px;
+    }
+
+    .spine-title-vertical {
+      writing-mode: vertical-rl;
+      font-weight: 700;
+      font-size: var(--body-size);
+      letter-spacing: 0.08em;
+      padding: var(--space-sm) 0;
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+    }
+
+    .book-sticker-label {
+      width: 100%;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow-pink);
+    }
+
+    .label-part-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .label-part-btn:hover { transform: var(--pop-scale); }
+    .label-part-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .label-part-btn.is-explored:not(.is-active) {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .label-inspector {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .label-checklist-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Level 7: Z-Order Bookshelf & Classification Master */
+    .z-shelf-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .z-shelf-diagram {
+      position: relative;
+      background: var(--shelf-wood);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .z-tier {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 6px solid var(--shelf-ledge);
+      position: relative;
+    }
+
+    .z-book-slot {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .z-book-slot.is-step-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink-deep);
+    }
+    .z-book-slot.is-step-active .z-slot-num,
+    .z-book-slot.is-step-active .z-slot-order {
+      color: var(--on-primary);
+    }
+
+    .z-slot-order {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .z-slot-num {
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+    }
+
+    .mission-arena {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .cabinets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .cabinet-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .cabinet-range-badge {
+      align-self: flex-start;
+      background: var(--secondary);
+      color: var(--on-secondary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: var(--label-size);
+    }
+
+    .cabinet-books-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .shelf-book-btn {
+      min-height: 68px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      border: none;
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-sky);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .shelf-book-btn:hover { transform: var(--pop-scale); }
+    .shelf-book-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      box-shadow: var(--shadow-positive);
+    }
+    .shelf-book-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Quiz Box ("小試身手") */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .quiz-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-sky);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .quiz-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hint-drawer {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+      display: none;
+    }
+    .hint-drawer.is-visible { display: block; }
+
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: none;
+    }
+    .feedback-banner.is-visible { display: block; }
+    .feedback-banner.is-positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .feedback-banner.is-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Certificate Section */
+    .cert-section-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .cert-form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .pill-input {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-container);
+    }
+
+    .cert-preview-frame {
+      background: var(--background);
+      border: 6px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-grape-deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-md);
+      position: relative;
+    }
+
+    .cert-inner-ring {
+      width: 100%;
+      border: 3px dashed var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .cert-recipient-name {
+      font-weight: 900;
+      font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+      color: var(--primary);
+      border-bottom: 3px solid var(--primary-container);
+      padding: 0 var(--space-lg) var(--space-xs);
+    }
+
+    .cert-stars-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+
+    .cert-star-chip {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .cert-star-chip.is-earned {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .cert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .footer-note {
+      padding: var(--space-lg) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Container queries for responsive component adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 560px) {
+      .story-detail-card {
+        grid-template-columns: 1fr;
+      }
+      .label-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-panel {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg);
+      }
+      .goals-grid {
+        grid-template-columns: 1fr;
+      }
+      .level1-grid {
+        grid-template-columns: 1fr;
+      }
+      .story-detail-card {
+        grid-template-columns: 1fr;
+      }
+      .label-workspace {
+        grid-template-columns: 1fr;
+      }
+      .z-tier {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .cert-preview-frame {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Print styles for certificate */
+    @media print {
+      body {
+        background: var(--surface-container-low);
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-grid {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+      .cert-section-card {
+        box-shadow: none;
+        padding: 0;
+      }
+      .cert-preview-frame {
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header class="hero-panel no-print">
+      <div class="hero-copy">
+        <span class="badge">
+          <i data-lucide="library" width="16" height="16"></i>
+          國小三、四年級｜圖1-2-1 圖書館利用教育
+        </span>
+        <h1 class="display">認識圖書館的<em>分類</em>魔法</h1>
+        <p class="prose">
+          每一座圖書館都有成千上萬本藏書，為什麼我們總能快速找到想看的書呢？
+          跟著 7 個互動學習關卡，認識賴永祥編訂的「中文圖書十大分類」，讀懂書背上的神秘數字，最後領取你的專屬「分類高手」學習完成證書！
+        </p>
+        <div class="goals-grid">
+          <div class="goal-pill-card">
+            <strong>知識目標</strong>
+            <span class="caption">瞭解書籍為何分類，認識中文圖書十大分類。</span>
+          </div>
+          <div class="goal-pill-card">
+            <strong>態度目標</strong>
+            <span class="caption">認真學習並學會仔細辨別各類書籍內容。</span>
+          </div>
+          <div class="goal-pill-card">
+            <strong>實踐目標</strong>
+            <span class="caption">能依據分類號與Z字型書架找出特定書籍。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <svg viewBox="0 0 260 210" width="240" height="194" aria-hidden="true">
+          <rect x="20" y="165" width="220" height="18" rx="9" fill="var(--shelf-ledge)"></rect>
+          <rect x="34" y="62" width="32" height="103" rx="10" fill="var(--primary)"></rect>
+          <rect x="40" y="132" width="20" height="24" rx="5" fill="var(--surface-container-low)"></rect>
+          <text x="50" y="148" text-anchor="middle" font-size="10" font-weight="900" fill="var(--primary)">000</text>
+          <rect x="72" y="46" width="34" height="119" rx="10" fill="var(--secondary)"></rect>
+          <rect x="79" y="132" width="20" height="24" rx="5" fill="var(--surface-container-low)"></rect>
+          <text x="89" y="148" text-anchor="middle" font-size="10" font-weight="900" fill="var(--secondary)">300</text>
+          <rect x="112" y="56" width="32" height="109" rx="10" fill="var(--tertiary)"></rect>
+          <rect x="118" y="132" width="20" height="24" rx="5" fill="var(--surface-container-low)"></rect>
+          <text x="128" y="148" text-anchor="middle" font-size="10" font-weight="900" fill="var(--on-surface)">600</text>
+          <rect x="150" y="38" width="36" height="127" rx="10" fill="var(--spine-green)"></rect>
+          <rect x="158" y="132" width="20" height="24" rx="5" fill="var(--surface-container-low)"></rect>
+          <text x="168" y="148" text-anchor="middle" font-size="10" font-weight="900" fill="var(--spine-green)">800</text>
+          <rect x="192" y="66" width="32" height="99" rx="10" fill="var(--data-4)"></rect>
+          <rect x="198" y="132" width="20" height="24" rx="5" fill="var(--surface-container-low)"></rect>
+          <text x="208" y="148" text-anchor="middle" font-size="10" font-weight="900" fill="var(--data-4)">900</text>
+          <circle cx="212" cy="34" r="18" fill="var(--primary-container)"></circle>
+          <path d="M204 34l6 6 11-12" stroke="var(--on-surface)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+        </svg>
+        <p class="caption">共 7 個短關卡，每關完成「小試身手」即可點亮徽章！</p>
+        <a href="#level-1" class="btn btn-primary">
+          <i data-lucide="play" width="18" height="18"></i>
+          從第 1 關開始冒險
+        </a>
+      </div>
+    </header>
+
+    <!-- PROGRESS TRACKER -->
+    <section class="tracker-card no-print" aria-label="學習闖關進度">
+      <div class="tracker-top">
+        <div>
+          <span class="tag">學習地圖</span>
+          <h2 class="subhead" style="margin-top: var(--space-xs);">
+            闖關進度：<span id="progress-count" class="num-tabular">0 / 7</span> 關已完成
+          </h2>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <button type="button" class="btn btn-soft" id="sound-toggle-btn" onclick="toggleSound()">
+            <i data-lucide="volume-2" width="18" height="18"></i>
+            <span id="sound-toggle-label">口訣音效：開啟</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" width="18" height="18"></i>
+            重新開始學習
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="overall-progressbar">
+        <div class="progress-fill" id="overall-progress-fill"></div>
+      </div>
+
+      <nav class="level-nav-row" aria-label="關卡快速跳轉">
+        <a href="#level-1" class="level-jump-pill" id="nav-pill-1">1. 分類意義</a>
+        <a href="#level-2" class="level-jump-pill" id="nav-pill-2">2. 十大分類 000–400</a>
+        <a href="#level-3" class="level-jump-pill" id="nav-pill-3">3. 十大分類 500–900</a>
+        <a href="#level-4" class="level-jump-pill" id="nav-pill-4">4. 口訣練習</a>
+        <a href="#level-5" class="level-jump-pill" id="nav-pill-5">5. 分類號解讀</a>
+        <a href="#level-6" class="level-jump-pill" id="nav-pill-6">6. 書標四要素</a>
+        <a href="#level-7" class="level-jump-pill" id="nav-pill-7">7. Z字型找書</a>
+        <a href="#certificate-section" class="level-jump-pill" id="nav-pill-cert">領取證書</a>
+      </nav>
+    </section>
+
+    <!-- LEVEL 1 -->
+    <section id="level-1" class="level-section no-print">
+      <div class="level-header">
+        <div class="level-header-left">
+          <span class="badge">第 1 關｜觀念起點</span>
+          <h2 class="section-title">圖書分類的意義與目的</h2>
+        </div>
+        <span class="level-status-pill" id="status-level-1">尚未完成小試身手</span>
+      </div>
+
+      <div class="level1-grid">
+        <article class="card">
+          <h3 class="subhead" style="margin-bottom: var(--space-sm);">如果圖書館的書都沒分類，會怎樣？</h3>
+          <p class="prose" style="margin-bottom: var(--space-md);">
+            想像一下，全校圖書館的書全部混在一起：書架上一定<strong>亂七八糟</strong>，讀者想看某一本書時會<strong>不知道該怎麼找書</strong>！
+          </p>
+          <p class="prose" style="margin-bottom: var(--space-md);">
+            因此，「<strong>圖書分類</strong>」就是把<strong>內容主題相同</strong>的圖書聚集在一起，讓每一本書在館中都有固定的相對位置。這樣不僅<strong>方便館員管理</strong>，也<strong>方便讀者找尋圖書</strong>！
+          </p>
+          <div class="goal-pill-card">
+            <strong>小知識：中文圖書分類法（2007版）</strong>
+            <span class="caption">由賴永祥先生編訂，依照書本內容的主題給予類號，把圖書分成「十大類」（000 到 900）。</span>
+          </div>
+        </article>
+
+        <div class="shelf-demo-box">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <strong class="subhead">動手體驗：整理書櫃魔法</strong>
+            <div class="segmented-pills" role="group" aria-label="書櫃分類狀態切換">
+              <button type="button" class="seg-btn is-active" id="btn-shelf-messy" onclick="setLevel1ShelfMode('messy')">未分類（亂七八糟）</button>
+              <button type="button" class="seg-btn" id="btn-shelf-sorted" onclick="setLevel1ShelfMode('sorted')">已分類（依主題聚集）</button>
+            </div>
+          </div>
+          <p class="caption" id="level1-demo-caption">
+            現在書本混在一起了！試著點選「已分類（依主題聚集）」，看看把相同主題的書放一起有什麼差別。
+          </p>
+          <div class="demo-shelf-rack" id="level1-shelf-rack"></div>
+        </div>
+      </div>
+
+      <!-- Quiz 1 -->
+      <div class="quiz-card" id="quiz-box-1"></div>
+    </section>
+
+    <!-- LEVEL 2 -->
+    <section id="level-2" class="level-section no-print">
+      <div class="level-header">
+        <div class="level-header-left">
+          <span class="badge">第 2 關｜創世故事前半段</span>
+          <h2 class="section-title">中文圖書十大分類：000～400</h2>
+        </div>
+        <span class="level-status-pill" id="status-level-2">尚未完成小試身手</span>
+      </div>
+
+      <p class="prose">
+        要記住十大分類一點也不難！讓我們從「地球剛誕生」的故事開始聽起。點選下方 000 到 400 的分類卡片，認識每一類的故事與藏書主題：
+      </p>
+
+      <div class="story-explorer card-wrapper">
+        <div class="class-tabs-grid" id="tabs-000-400"></div>
+        <div class="story-detail-card" id="detail-000-400" aria-live="polite"></div>
+      </div>
+
+      <!-- Quiz 2 -->
+      <div class="quiz-card card-sky" id="quiz-box-2"></div>
+    </section>
+
+    <!-- LEVEL 3 -->
+    <section id="level-3" class="level-section no-print">
+      <div class="level-header">
+        <div class="level-header-left">
+          <span class="badge">第 3 關｜人類文明故事後半段</span>
+          <h2 class="section-title">中文圖書十大分類：500～900</h2>
+        </div>
+        <span class="level-status-pill" id="status-level-3">尚未完成小試身手</span>
+      </div>
+
+      <p class="prose">
+        人類懂得運用科技改善生活後，慢慢聚在一起組成社會與國家，發展出歷史、文字和精彩的藝術娛樂！點選下方 500 到 900 的卡片繼續探索：
+      </p>
+
+      <div class="story-explorer card-wrapper">
+        <div class="class-tabs-grid" id="tabs-500-900"></div>
+        <div class="story-detail-card" id="detail-500-900" aria-live="polite"></div>
+      </div>
+
+      <!-- Quiz 3 -->
+      <div class="quiz-card card-grape" id="quiz-box-3"></div>
+    </section>
+
+    <!-- LEVEL 4 -->
+    <section id="level-4" class="level-section no-print">
+      <div class="level-header">
+        <div class="level-header-left">
+          <span class="badge">第 4 關｜朗朗上口記憶法</span>
+          <h2 class="section-title">十大分類口訣互動練習</h2>
+        </div>
+        <span class="level-status-pill" id="status-level-4">尚未完成小試身手</span>
+      </div>
+
+      <div class="card card-sky" style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div class="rhyme-controls">
+          <p class="prose">
+            除了用故事記憶，念念看「十大分類口訣」能記得更牢！點擊卡片可以聽見音階節奏，切換「蓋牌挑戰」就能測試自己背熟了沒！
+          </p>
+          <div class="segmented-pills" role="group" aria-label="口訣練習模式">
+            <button type="button" class="seg-btn is-active" id="btn-rhyme-study" onclick="setRhymeMode('study')">朗讀學習模式</button>
+            <button type="button" class="seg-btn" id="btn-rhyme-quiz" onclick="setRhymeMode('challenge')">蓋牌背誦挑戰</button>
+          </div>
+        </div>
+        <div class="rhyme-grid" id="rhyme-grid"></div>
+      </div>
+
+      <!-- Quiz 4 -->
+      <div class="quiz-card" id="quiz-box-4"></div>
+    </section>
+
+    <!-- LEVEL 5 -->
+    <section id="level-5" class="level-section no-print">
+      <div class="level-header">
+        <div class="level-header-left">
+          <span class="badge">第 5 關｜破解數字密碼</span>
+          <h2 class="section-title">分類號編碼解讀</h2>
+        </div>
+        <span class="level-status-pill" id="status-level-5">尚未完成小試身手</span>
+      </div>
+
+      <p class="prose">
+        圖書的分類號使用阿拉伯數字做標記：<strong>小數點前面的 3 位數是「主類號」</strong>（決定大分類與小主題），<strong>小數點後面則是該主題更細的細分</strong>。點選下面書本與數字方塊，拆解分類號的秘密！
+      </p>
+
+      <div class="decoder-panel">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+          <strong class="subhead">選擇一本範例書來解碼：</strong>
+          <div class="segmented-pills" role="group" aria-label="選擇解碼書籍">
+            <button type="button" class="seg-btn is-active" id="dec-book-0" onclick="selectDecoderBook(0)">《法布爾昆蟲記》387.7</button>
+            <button type="button" class="seg-btn" id="dec-book-1" onclick="selectDecoderBook(1)">《神奇樹屋》874.59</button>
+            <button type="button" class="seg-btn" id="dec-book-2" onclick="selectDecoderBook(2)">《各國尋寶記》710</button>
+          </div>
+        </div>
+
+        <div class="decoder-digits-row" id="decoder-digits-row"></div>
+        <div class="decoder-steps-grid" id="decoder-steps-grid"></div>
+      </div>
+
+      <!-- Quiz 5 -->
+      <div class="quiz-card card-grape" id="quiz-box-5"></div>
+    </section>
+
+    <!-- LEVEL 6 -->
+    <section id="level-6" class="level-section no-print">
+      <div class="level-header">
+        <div class="level-header-left">
+          <span class="badge">第 6 關｜認識書的身分證</span>
+          <h2 class="section-title">可點擊的書標四要素拆解</h2>
+        </div>
+        <span class="level-status-pill" id="status-level-6">尚未完成小試身手</span>
+      </div>
+
+      <p class="prose">
+        我們在圖書館裡，要在書本的哪裡看到分類號呢？答案就是貼在<strong>「書背」上的「書標」</strong>！一張完整的書標有 4 個要素，請點擊左邊書標上的每一個號碼來認識它們：
+      </p>
+
+      <div class="label-workspace card-wrapper">
+        <div class="book-spine-stage">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: center;">
+            <button type="button" class="seg-btn is-active" id="spine-sample-0" onclick="selectSpineSample(0)">範例：《法布爾昆蟲記》</button>
+            <button type="button" class="seg-btn" id="spine-sample-1" onclick="selectSpineSample(1)">範例：《神奇樹屋》套書</button>
+          </div>
+
+          <div class="book-spine-visual">
+            <span class="caption" style="color: var(--on-primary); font-weight: 700;">書背</span>
+            <div class="spine-title-vertical" id="spine-book-title">法布爾昆蟲記</div>
+            <div class="book-sticker-label" aria-label="可點擊的書標四要素">
+              <button type="button" class="label-part-btn is-active" id="label-btn-0" onclick="selectLabelElement(0)">
+                <span>分類號</span>
+                <span class="num-tabular" id="label-val-0">387.7</span>
+              </button>
+              <button type="button" class="label-part-btn" id="label-btn-1" onclick="selectLabelElement(1)">
+                <span>作者號</span>
+                <span class="num-tabular" id="label-val-1">4224</span>
+              </button>
+              <button type="button" class="label-part-btn" id="label-btn-2" onclick="selectLabelElement(2)">
+                <span>冊次號</span>
+                <span class="num-tabular" id="label-val-2">v.1</span>
+              </button>
+              <button type="button" class="label-part-btn" id="label-btn-3" onclick="selectLabelElement(3)">
+                <span>複本號</span>
+                <span class="num-tabular" id="label-val-3">c.1</span>
+              </button>
+            </div>
+          </div>
+          <span class="caption">小提示：點擊書標上的 4 個要素即可解鎖說明</span>
+        </div>
+
+        <div class="label-inspector" aria-live="polite">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="tag" id="inspector-badge">書標第 1 要素</span>
+            <span class="caption" id="label-explored-count">已點選認識：1 / 4 項</span>
+          </div>
+          <h3 class="section-title" id="inspector-title">分類號：書的主題門牌</h3>
+          <p class="prose" id="inspector-desc">
+            告訴我們這本書屬於哪一個知識大類與細分主題，也是書本在書架上排隊的最重要依據！
+          </p>
+          <div class="goal-pill-card">
+            <strong>目前範例數值：<span id="inspector-example" class="num-tabular">387.7</span></strong>
+            <span class="caption" id="inspector-example-note">300 科學類 → 387 節肢動物 → .7 昆蟲類</span>
+          </div>
+          <div class="label-checklist-pills" id="label-checklist-pills"></div>
+        </div>
+      </div>
+
+      <!-- Quiz 6 -->
+      <div class="quiz-card card-sky" id="quiz-box-6"></div>
+    </section>
+
+    <!-- LEVEL 7 -->
+    <section id="level-7" class="level-section no-print">
+      <div class="level-header">
+        <div class="level-header-left">
+          <span class="badge">第 7 關｜實戰找書大挑戰</span>
+          <h2 class="section-title">書架 Z 字型走向找書法</h2>
+        </div>
+        <span class="level-status-pill" id="status-level-7">尚未完成小試身手</span>
+      </div>
+
+      <p class="prose">
+        圖書館的書怎麼排在架上呢？書的擺放位置從<strong> 000 總類（最小）</strong>在第一櫃開始，<strong>由小而大</strong>依序擺放到最後的<strong> 900 藝術類（最大）</strong>。同一座書櫃裡，書架排列採用<strong>「Z 字型走向」</strong>：先由左到右，排滿後再換到下一層的左邊繼續由左到右！
+      </p>
+
+      <!-- Part A: Z-order visual walkthrough -->
+      <div class="z-shelf-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div>
+            <h3 class="subhead">Z 字型找書路線示範（範例櫃位：300～499）</h3>
+            <p class="caption" id="z-anim-status">點擊按鈕，觀察分類號如何按照 Z 字型由小到大排列！</p>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="playZShelfAnimation()">
+            <i data-lucide="route" width="18" height="18"></i>
+            示範 Z 字型找書路線
+          </button>
+        </div>
+
+        <div class="z-shelf-diagram" id="z-shelf-diagram">
+          <div class="z-tier">
+            <div class="z-book-slot" id="z-slot-0"><span class="z-slot-order">第 1 本（左上起點）</span><span class="z-slot-num num-tabular">300</span><span class="caption">科學總論</span></div>
+            <div class="z-book-slot" id="z-slot-1"><span class="z-slot-order">第 2 本（往右）</span><span class="z-slot-num num-tabular">310</span><span class="caption">數學</span></div>
+            <div class="z-book-slot" id="z-slot-2"><span class="z-slot-order">第 3 本（往右）</span><span class="z-slot-num num-tabular">350</span><span class="caption">地球科學</span></div>
+            <div class="z-book-slot" id="z-slot-3"><span class="z-slot-order">第 4 本（本層最右）</span><span class="z-slot-num num-tabular">387.7</span><span class="caption">法布爾昆蟲記</span></div>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: center; gap: var(--space-sm);">
+            <span class="tag">第一層滿了 → 換到下一層「最左邊」繼續由左往右（就像寫 Z 字）</span>
+          </div>
+          <div class="z-tier">
+            <div class="z-book-slot" id="z-slot-4"><span class="z-slot-order">第 5 本（下層最左）</span><span class="z-slot-num num-tabular">400</span><span class="caption">應用科學總論</span></div>
+            <div class="z-book-slot" id="z-slot-5"><span class="z-slot-order">第 6 本（往右）</span><span class="z-slot-num num-tabular">411</span><span class="caption">牙齒保健</span></div>
+            <div class="z-book-slot" id="z-slot-6"><span class="z-slot-order">第 7 本（往右）</span><span class="z-slot-num num-tabular">430</span><span class="caption">農業</span></div>
+            <div class="z-book-slot" id="z-slot-7"><span class="z-slot-order">第 8 本（最末）</span><span class="z-slot-num num-tabular">440</span><span class="caption">工程技術</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: Classification Master Mission (Activity 2) -->
+      <div class="mission-arena">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+          <div>
+            <span class="tag">教學活動二｜我是分類高手</span>
+            <h3 class="subhead" style="margin-top: var(--space-xs);" id="mission-prompt">任務 1 / 3：請依老師指令，在書櫃區找出一本「藝術類（900）」的書！</h3>
+          </div>
+          <span class="badge num-tabular" id="mission-score-badge">已完成任務：0 / 3</span>
+        </div>
+
+        <div class="cabinets-grid" id="mission-cabinets-grid"></div>
+        <div class="feedback-banner" id="mission-feedback" role="status"></div>
+      </div>
+
+      <!-- Quiz 7 -->
+      <div class="quiz-card" id="quiz-box-7"></div>
+    </section>
+
+    <!-- CERTIFICATE SECTION -->
+    <section id="certificate-section" class="level-section">
+      <div class="level-header no-print">
+        <div class="level-header-left">
+          <span class="badge">通關頒獎台</span>
+          <h2 class="section-title">領取你的「分類高手」學習完成證書</h2>
+        </div>
+        <span class="level-status-pill" id="cert-unlock-pill">等待 7 關全數完成</span>
+      </div>
+
+      <div class="cert-section-card">
+        <div class="no-print" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <p class="prose" id="cert-status-message">
+            請先輸入你的班級座號與姓名，證書會即時更新！完成所有 7 個關卡的「小試身手」後，就能獲得滿星通關認證。
+          </p>
+
+          <div class="cert-form-row">
+            <div class="field-group">
+              <label class="field-label" for="input-student-class">班級座號</label>
+              <input type="text" id="input-student-class" class="pill-input" maxlength="20" placeholder="例如：四年甲班 05 號" oninput="updateStudentInfo()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-student-name">學生姓名（將印在證書上）</label>
+              <input type="text" id="input-student-name" class="pill-input" maxlength="20" placeholder="請輸入你的姓名" oninput="updateStudentInfo()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Certificate Preview (Printable) -->
+        <div class="cert-preview-frame" id="certificate-preview">
+          <div class="cert-inner-ring">
+            <span class="badge">國小圖書館利用教育｜圖1-2-1 通關認證</span>
+            <h3 class="display" style="font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);">圖書館<em>分類高手</em>學習完成證書</h3>
+            <p class="prose" style="text-align: center;">
+              茲證明
+              <span id="cert-display-class" style="font-weight: 700; color: var(--secondary);">國小中年級</span>
+              學生
+            </p>
+            <div class="cert-recipient-name" id="cert-display-name">小小閱讀探險家</div>
+            <p class="prose" style="text-align: center;">
+              已完成《認識圖書館資源的分類方法》七大關卡自主學習，認識中文圖書十大分類、能解讀書標四要素，並學會以 Z 字型書架走向快速找書！
+            </p>
+
+            <div class="cert-stars-row" id="cert-stars-row"></div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; width: 100%; max-width: 620px; gap: var(--space-md); margin-top: var(--space-sm);">
+              <div style="text-align: left;">
+                <p class="caption">頒發日期</p>
+                <strong id="cert-date-text" class="num-tabular">2026 年 12 月 11 日（民國 115 年 12 月 11 日）</strong>
+              </div>
+              <svg viewBox="0 0 110 110" width="96" height="96" aria-hidden="true">
+                <circle cx="55" cy="55" r="48" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="4" stroke-dasharray="6 4"></circle>
+                <circle cx="55" cy="55" r="36" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5"></circle>
+                <text x="55" y="49" text-anchor="middle" font-size="13" font-weight="900" fill="var(--primary)">分類高手</text>
+                <text x="55" y="67" text-anchor="middle" font-size="11" font-weight="800" fill="var(--secondary)">認證章</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="cert-actions no-print">
+          <button type="button" class="btn btn-primary" onclick="downloadCertificatePng()">
+            <i data-lucide="download" width="18" height="18"></i>
+            下載專屬證書（PNG 圖檔）
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="printCertificate()">
+            <i data-lucide="printer" width="18" height="18"></i>
+            列印學習證書
+          </button>
+          <span class="caption" id="cert-action-feedback" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note no-print">
+      <strong>資料來源與教學依據</strong>
+      <span>教育部增置國小圖書教師輔導與教育訓練計畫《圖1-2-1 認識圖書館資源的分類方法》教案及教學簡報（設計者：圖書館利用小組－廖英秀）。</span>
+      <span>參考規範：國家圖書館《中文圖書分類法》（2007年版，賴永祥編訂）；〈承先啟後的《中文圖書分類法》〉吳英美、陳友民（2007）。</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // GROUNDED CURRICULUM DATA (All strings in backticks for defensive JS)
+    // =========================================================================
+    const LEVEL1_BOOKS = [
+      { id: `b1`, code: `387.7`, title: `法布爾昆蟲記`, group: `300 科學類`, isTarget: true },
+      { id: `b2`, code: `610`, title: `一統天下的秦始皇`, group: `600 中國史地`, isTarget: false },
+      { id: `b3`, code: `874.59`, title: `神奇樹屋`, group: `800 語言文學`, isTarget: false },
+      { id: `b4`, code: `947`, title: `45個動物的畫畫小練習`, group: `900 藝術類`, isTarget: false },
+      { id: `b5`, code: `370`, title: `校園植物圖鑑`, group: `300 科學類`, isTarget: false },
+      { id: `b6`, code: `857`, title: `十二生肖的故事`, group: `800 語言文學`, isTarget: false }
+    ];
+
+    const CLASSES_000_400 = [
+      {
+        code: `000`,
+        name: `總類`,
+        icon: `globe`,
+        story: `地球被創造的初年，大地一片混沌，就像「總類」一樣，內容包羅萬象，無法單純歸屬在哪一類。`,
+        topics: `百科全書、各類總集、圖書館學、報紙合訂本等綜合性書籍。`,
+        example: `《兒童大百科全書》`
+      },
+      {
+        code: `100`,
+        name: `哲學類`,
+        icon: `brain`,
+        story: `之後人類出現了！人類開始好奇：「我是誰？為什麼來到這個世界？」開始探討人類的思想、人生道理和價值。`,
+        topics: `哲學思想、人生道理、倫理品格、心理學。`,
+        example: `《小小哲學家思考書》`
+      },
+      {
+        code: `200`,
+        name: `宗教類`,
+        icon: `sparkles`,
+        story: `人類對於天地間的打雷、閃電、日出等現象充滿敬畏，因此有了宗教崇拜，研究各種宗教信仰的書籍便出現了。`,
+        topics: `佛教、道教、基督教、神話與各國宗教信仰。`,
+        example: `《世界神話與宗教故事》`
+      },
+      {
+        code: `300`,
+        name: `科學類`,
+        icon: `microscope`,
+        story: `人類對天地自然現象充滿好奇，想要去探索並研究自然界萬物的變化！`,
+        topics: `物理、化學、數學、地球科學、生態、動物、植物。`,
+        example: `《法布爾昆蟲記》、《校園植物圖鑑》`
+      },
+      {
+        code: `400`,
+        name: `應用科學類`,
+        icon: `wrench`,
+        story: `當人類對自然現象有了一定了解後，開始學習模仿自然界現象，並運用科技改善人們的日常生活！`,
+        topics: `醫學、健康保健、農業、工程、料理烹飪。`,
+        example: `《牙齒潔白的武功秘笈》`
+      }
+    ];
+
+    const CLASSES_500_900 = [
+      {
+        code: `500`,
+        name: `社會科學類`,
+        icon: `users`,
+        story: `人類慢慢聚集，有了社會、有了國家，就需要一些準則來遵守，用來規範人類社會生活的各種現象。`,
+        topics: `政治、教育、法律、經濟、風俗習慣。`,
+        example: `《小學生的公民與法律小故事》`
+      },
+      {
+        code: `600`,
+        name: `史地類－中國史地`,
+        icon: `landmark`,
+        story: `有了社會和國家，就會有國家的歷史與地理變遷，所以開始研究古今歷史的演變與山川分布。`,
+        topics: `彙集中國歷史與地理資料（教案指出臺灣相關史地資料也在此類）。`,
+        example: `《一統天下的秦始皇》`
+      },
+      {
+        code: `700`,
+        name: `史地類－世界史地`,
+        icon: `compass`,
+        story: `了解本國的史地之後，人類開始好奇外面的世界，想要認識世界各國的歷史、地理以及偉人的故事！`,
+        topics: `世界各國歷史與地理資料、各國名人傳記。`,
+        example: `《各國尋寶記》（分類號 710）`
+      },
+      {
+        code: `800`,
+        name: `語言文學類`,
+        icon: `book-open`,
+        story: `人類將歷史事件、地理變遷、奇幻故事，或是抒發自己心情的感受，用文字記錄下來，於是文學書籍就出現了！`,
+        topics: `各國語言學習、故事、小說、詩詞、散文。`,
+        example: `《神奇樹屋》（874.59）、《十二生肖的故事》`
+      },
+      {
+        code: `900`,
+        name: `藝術類`,
+        icon: `palette`,
+        story: `人類在工作閒暇時，想要找一些娛樂來放鬆心情，研究如何提升生活品質的各種技藝就出現了！`,
+        topics: `繪畫、書法、音樂、舞蹈、戲劇、建築、遊樂（漫畫類也在其中！）。`,
+        example: `《45個動物的畫畫小練習》`
+      }
+    ];
+
+    const RHYME_ITEMS = [
+      { digit: `0`, lead: `0呀0 林林總總是`, key: `總類`, freq: 261.6 },
+      { digit: `1`, lead: `1呀1 一思一想是`, key: `哲學`, freq: 293.7 },
+      { digit: `2`, lead: `2呀2 神佛信仰是`, key: `宗教`, freq: 329.6 },
+      { digit: `3`, lead: `3呀3 數學自然真`, key: `科學`, freq: 392.0 },
+      { digit: `4`, lead: `4呀4 發明創造是`, key: `應用`, freq: 440.0 },
+      { digit: `5`, lead: `5呀5 我交朋友是`, key: `社會`, freq: 523.3 },
+      { digit: `6`, lead: `6呀6 六朝古都在`, key: `中國`, freq: 587.3 },
+      { digit: `7`, lead: `7呀7 七大奇景`, key: `世界遊`, freq: 659.3 },
+      { digit: `8`, lead: `8呀8 才高八斗是`, key: `文學`, freq: 784.0 },
+      { digit: `9`, lead: `9呀9 音樂藝術`, key: `最長久`, freq: 880.0 }
+    ];
+
+    const DECODER_BOOKS = [
+      {
+        title: `《法布爾昆蟲記》`,
+        fullCode: `387.7`,
+        parts: [
+          { label: `3`, role: `百位主類（300）`, desc: `300 代表「科學類」，記載自然界萬物的變化。` },
+          { label: `87`, role: `主類細號（387）`, desc: `前 3 位合起來是主類號 387，代表「節肢動物」。` },
+          { label: `.7`, role: `小數點後細分（.7）`, desc: `小數點後面是該主題的更進一步細分，.7 代表「昆蟲類」！` }
+        ]
+      },
+      {
+        title: `《神奇樹屋》`,
+        fullCode: `874.59`,
+        parts: [
+          { label: `8`, role: `百位主類（800）`, desc: `800 代表「語言文學類」，包含各國語言與故事文學。` },
+          { label: `74`, role: `主類細號（874）`, desc: `前 3 位合起來是主類號 874，代表「美國文學」。` },
+          { label: `.59`, role: `小數點後細分（.59）`, desc: `小數點後面是該主題的細分，.59 代表「現代美國文學」！` }
+        ]
+      },
+      {
+        title: `《各國尋寶記》`,
+        fullCode: `710`,
+        parts: [
+          { label: `7`, role: `百位主類（700）`, desc: `700 代表「史地類－世界史地」，彙集世界各國歷史地理與傳記。` },
+          { label: `10`, role: `主類細號（710）`, desc: `前 3 位是主類號 710，代表「世界地理總論」。` },
+          { label: `無小數點`, role: `尚未再細分`, desc: `這本書直接使用三位數主類號 710，沒有小數點後的細分碼。` }
+        ]
+      }
+    ];
+
+    const SPINE_SAMPLES = [
+      {
+        title: `法布爾昆蟲記`,
+        values: [`387.7`, `4224`, `v.1`, `c.1`],
+        notes: [
+          `300 是科學類 → 387 是節肢動物 → .7 是昆蟲類`,
+          `代表作者「法布爾」在作者號表裡的專屬編碼`,
+          `v.1 表示這是這本書的第 1 冊`,
+          `c.1 表示這是圖書館收藏的第 1 本複本`
+        ]
+      },
+      {
+        title: `神奇樹屋`,
+        values: [`874.59`, `8445`, `v.3`, `c.2`],
+        notes: [
+          `800 是語文文學類 → 874 是美國文學 → .59 是現代美國文學`,
+          `代表作者在作者號表裡的專屬編碼`,
+          `v.3 表示這是《神奇樹屋》系列的第 3 冊`,
+          `c.2 表示圖書館多買了第 2 本相同的書（第 2 複本）`
+        ]
+      }
+    ];
+
+    const LABEL_ELEMENTS = [
+      {
+        name: `分類號`,
+        title: `第 1 要素：分類號（主題門牌）`,
+        desc: `排在書標最上面！代表這本書的內容主題分類，是我們在書架上找書時最先對照的號碼。`
+      },
+      {
+        name: `作者號`,
+        title: `第 2 要素：作者號（作者代號）`,
+        desc: `排在分類號下面！當有很多本分類號相同的書排在一起時，會用作者號來區分不同作者寫的書。`
+      },
+      {
+        name: `冊次號`,
+        title: `第 3 要素：冊次號（第幾集）`,
+        desc: `如果一套書有第 1 冊、第 2 冊、第 3 冊，冊次號（例如 v.1、v.3）會告訴你這是套書中的第幾集！`
+      },
+      {
+        name: `複本號`,
+        title: `第 4 要素：複本號（第幾本相同的書）`,
+        desc: `熱門的書圖書館可能會買好幾本一模一樣的，複本號（例如 c.1、c.2）用來標示這是館裡的第幾本複本。`
+      }
+    ];
+
+    const MISSIONS = [
+      {
+        prompt: `任務 1 / 3：請依老師指令，找出一本「藝術類（900）」的書！`,
+        targetId: `m-art`,
+        hint: `藝術類的分類號是 900～999，先找標示「600–999」的書櫃喔！`
+      },
+      {
+        prompt: `任務 2 / 3：同學想查昆蟲資料，請找出《法布爾昆蟲記》（387.7）！`,
+        targetId: `m-bug`,
+        hint: `387.7 屬於 300 科學類，請在「300–599」書櫃中找找看！`
+      },
+      {
+        prompt: `任務 3 / 3：請幫老師找出中國歷史故事《一統天下的秦始皇》（610）！`,
+        targetId: `m-qin`,
+        hint: `中國史地的分類號是 600～699，請在「600–999」書櫃尋找！`
+      }
+    ];
+
+    const MISSION_CABINETS = [
+      {
+        range: `櫃位 A：000–299`,
+        books: [
+          { id: `m-enc`, code: `040`, title: `兒童大百科` },
+          { id: `m-phi`, code: `192`, title: `小小哲學書` },
+          { id: `m-rel`, code: `210`, title: `世界神話集` },
+          { id: `m-tot`, code: `000`, title: `總類工具書` }
+        ]
+      },
+      {
+        range: `櫃位 B：300–599`,
+        books: [
+          { id: `m-pla`, code: `370`, title: `校園植物圖鑑` },
+          { id: `m-bug`, code: `387.7`, title: `法布爾昆蟲記` },
+          { id: `m-tee`, code: `411`, title: `牙齒潔白秘笈` },
+          { id: `m-soc`, code: `520`, title: `小學生公民課` }
+        ]
+      },
+      {
+        range: `櫃位 C：600–999`,
+        books: [
+          { id: `m-qin`, code: `610`, title: `一統天下的秦始皇` },
+          { id: `m-tre`, code: `710`, title: `各國尋寶記` },
+          { id: `m-tre2`, code: `874.59`, title: `神奇樹屋` },
+          { id: `m-art`, code: `947`, title: `45個動物畫練習` }
+        ]
+      }
+    ];
+
+    const QUIZZES = {
+      1: [
+        {
+          id: `q1_1`,
+          question: `圖書館的書為什麼要分類呢？`,
+          options: [
+            `為了讓書本看起來顏色很繽紛`,
+            `把主題相同的書聚在一起，方便館員管理與讀者找書`,
+            `因為書本太重了需要分開搬運`,
+            `為了讓借書證刷起來比較快`
+          ],
+          correctIndex: 1,
+          hint: `想想看：如果把內容主題相同的書放在固定位置，對「館員」和「讀者」有什麼好處呢？`,
+          explain: `答對了！圖書分類把內容主題相同的圖書聚集在一起，使每本書都有相對位置，既方便館員管理，也方便讀者快速找書！`
+        }
+      ],
+      2: [
+        {
+          id: `q2_1`,
+          question: `自然課老師叫我查「校園植物的名稱」，我應該去哪一類找書呢？分類號是什麼？`,
+          options: [
+            `000 總類`,
+            `200 宗教類`,
+            `300 科學類`,
+            `400 應用科學類`
+          ],
+          correctIndex: 2,
+          hint: `植物屬於大自然生物的變化與生態喔！口訣是「3呀3 數學自然真科學」。`,
+          explain: `太棒了！動物、植物、生態、物理、化學與數學都屬於「300 科學類」。`
+        },
+        {
+          id: `q2_2`,
+          question: `《牙齒潔白的武功秘笈》這本教大家口腔保健的書，屬於哪一類？`,
+          options: [
+            `100 哲學類`,
+            `300 科學類`,
+            `400 應用科學類`,
+            `000 總類`
+          ],
+          correctIndex: 2,
+          hint: `「運用科技或醫學保健改善人們的生活」，是哪一類呢？`,
+          explain: `答對了！醫學、保健、農業、工程等運用知識改善生活的書籍，都屬於「400 應用科學類」。`
+        }
+      ],
+      3: [
+        {
+          id: `q3_1`,
+          question: `《一統天下的秦始皇》介紹中國古代歷史故事，屬於哪一大類？`,
+          options: [
+            `500 社會科學類`,
+            `600 史地類－中國史地`,
+            `700 史地類－世界史地`,
+            `900 藝術類`
+          ],
+          correctIndex: 1,
+          hint: `秦始皇是中國歷史人物，想想口訣：「6呀6 六朝古都在中國」！`,
+          explain: `沒錯！中國歷史演變與山川地理屬於「600 史地類－中國史地」。`
+        },
+        {
+          id: `q3_2`,
+          question: `我想看《十二生肖的故事》和《45個動物的畫畫小練習》，這兩本書分別在哪一類？`,
+          options: [
+            `分別在 800 語言文學類 與 900 藝術類`,
+            `分別在 300 科學類 與 500 社會科學類`,
+            `都在 000 總類`,
+            `分別在 600 中國史地 與 700 世界史地`
+          ],
+          correctIndex: 0,
+          hint: `《十二生肖的故事》是文字故事（文學），《畫畫小練習》是繪畫技藝（藝術）喔！`,
+          explain: `完全正確！故事文學屬於「800 語言文學類」，繪畫、音樂、漫畫等技藝則屬於「900 藝術類」。`
+        }
+      ],
+      4: [
+        {
+          id: `q4_1`,
+          question: `接接看十大分類口訣：「6呀6 六朝古都在＿＿＿；7呀7 七大奇景＿＿＿」`,
+          options: [
+            `世界；中國遊`,
+            `中國；世界遊`,
+            `應用；科學遊`,
+            `社會；文學遊`
+          ],
+          correctIndex: 1,
+          hint: `600 是中國史地，700 是世界史地，再念一次口訣確認看看！`,
+          explain: `太強了！「6呀6 六朝古都在中國，7呀7 七大奇景世界遊」，念熟口訣就不怕忘記分類號囉！`
+        }
+      ],
+      5: [
+        {
+          id: `q5_1`,
+          question: `《各國尋寶記》的分類號是 710，《神奇樹屋》是 874.59。關於分類號的編碼規則，下列哪一個說法正確？`,
+          options: [
+            `前 3 位是主類號，小數點後是該主題的細分；710 屬於世界史地類`,
+            `小數點後面的數字代表這本書有多少頁`,
+            `874.59 代表這本書放在第 874 號房間`,
+            `710 屬於 100 哲學類，因為個位數是 0`
+          ],
+          correctIndex: 0,
+          hint: `看看 387.7 和 874.59 的解碼範例：前 3 位數決定「主類號」，小數點後面代表什麼呢？`,
+          explain: `答對了！分類號前 3 位是主類號（如 710 的百位 7 代表 700 世界史地類），小數點後面則是該主題的細分！`
+        }
+      ],
+      6: [
+        {
+          id: `q6_1`,
+          question: `我們可以在書本的哪個地方找到「分類號」？而一張書標包含哪四個要素？`,
+          options: [
+            `書本封底；頁碼、書價、出版社、日期`,
+            `書背上的書標；分類號、作者號、冊次號、複本號`,
+            `目錄第一頁；書名、作者、畫者、字數`,
+            `書本封面右上角；班級、座號、姓名、學校`
+          ],
+          correctIndex: 1,
+          hint: `回到上面看看書背上的白色貼紙，由上而下總共有哪 4 行數字？`,
+          explain: `完全答對！分類號就寫在「書背上的書標」，書標由上到下包含：分類號、作者號、冊次號、複本號！`
+        }
+      ],
+      7: [
+        {
+          id: `q7_1`,
+          question: `在圖書館書架找書時，書本的排列順序與走向是怎麼安排的？`,
+          options: [
+            `從 900 到 000 由大到小，採螺旋形走向`,
+            `依書本大小高矮排列，沒有固定方向`,
+            `從 000 總類開始由小而大排列，同一書櫃採 Z 字型走向`,
+            `隨便放滿一層就可以，不用管號碼順序`
+          ],
+          correctIndex: 2,
+          hint: `總類（000）在第一櫃，藝術類（900）在最後，同一座書櫃從左上角開始像哪一個英文字母前進？`,
+          explain: `恭喜通關！書架上的書從 000 總類到 900 藝術類「由小而大」排列，並採用「Z 字型走向」找到分類號標籤就能順利找到書！`
+        }
+      ]
+    };
+
+    // =========================================================================
+    // APPLICATION STATE (Persisted via window.notebookAppApi)
+    // =========================================================================
+    const DEFAULT_STATE = {
+      level1Mode: `messy`,
+      activeClass000: 0,
+      activeClass500: 0,
+      rhymeMode: `study`,
+      soundEnabled: true,
+      decoderBookIdx: 0,
+      decoderPartIdx: 0,
+      spineSampleIdx: 0,
+      labelElementIdx: 0,
+      exploredLabelParts: [0],
+      missionIndex: 0,
+      completedMissions: [],
+      quizAnswers: {},
+      quizHints: {},
+      studentClass: ``,
+      studentName: ``
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let zAnimTimer = null;
+    let audioCtx = null;
+
+    // =========================================================================
+    // PERSISTENCE HELPERS
+    // =========================================================================
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors silently in local preview
+      }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+            if (typeof appState.studentClass !== `string`) appState.studentClass = ``;
+            if (typeof appState.studentName !== `string`) appState.studentName = ``;
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+    }
+
+    // =========================================================================
+    // AUDIO SYNTHESIS FOR RHYME BOARD (Web Audio API, no external files)
+    // =========================================================================
+    function playTone(freq) {
+      if (!appState.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = `sine`;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.36);
+      } catch (e) {
+        // Audio optional
+      }
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      renderSoundToggle();
+      saveState();
+    }
+
+    function renderSoundToggle() {
+      const lbl = document.getElementById(`sound-toggle-label`);
+      if (lbl) lbl.textContent = appState.soundEnabled ? `口訣音效：開啟` : `口訣音效：靜音`;
+    }
+
+    // =========================================================================
+    // LEVEL 1: SHELF COMPARISON
+    // =========================================================================
+    function setLevel1ShelfMode(mode) {
+      appState.level1Mode = mode;
+      renderLevel1Shelf();
+      saveState();
+    }
+
+    function renderLevel1Shelf() {
+      const rack = document.getElementById(`level1-shelf-rack`);
+      const caption = document.getElementById(`level1-demo-caption`);
+      const btnMessy = document.getElementById(`btn-shelf-messy`);
+      const btnSorted = document.getElementById(`btn-shelf-sorted`);
+      if (!rack || !caption || !btnMessy || !btnSorted) return;
+
+      const isSorted = appState.level1Mode === `sorted`;
+      btnMessy.classList.toggle(`is-active`, !isSorted);
+      btnSorted.classList.toggle(`is-active`, isSorted);
+
+      const books = isSorted
+        ? [...LEVEL1_BOOKS].sort((a, b) => a.code.localeCompare(b.code))
+        : [LEVEL1_BOOKS[2], LEVEL1_BOOKS[4], LEVEL1_BOOKS[1], LEVEL1_BOOKS[3], LEVEL1_BOOKS[0], LEVEL1_BOOKS[5]];
+
+      caption.textContent = isSorted
+        ? `哇！相同主題的書聚集在一起了（例如兩本 300 科學類排在一起），《法布爾昆蟲記》一下子就找到囉！`
+        : `現在書本混在一起了！試著點選「已分類（依主題聚集）」，看看把相同主題的書放一起有什麼差別。`;
+
+      rack.innerHTML = books.map((b) => {
+        const cls = isSorted
+          ? (b.isTarget ? `mini-book-card is-target` : `mini-book-card`)
+          : `mini-book-card is-messy`;
+        const codeText = isSorted ? `${b.code}｜${b.group}` : `未貼分類號`;
+        return `
+          <div class="${cls}">
+            <span class="mini-book-code">${codeText}</span>
+            <span class="mini-book-title">${b.title}</span>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // LEVELS 2 & 3: 10 CLASSES STORY EXPLORER
+    // =========================================================================
+    function selectClass000(idx) {
+      appState.activeClass000 = idx;
+      renderClassExplorer(`000-400`, CLASSES_000_400, idx, `selectClass000`);
+      saveState();
+    }
+
+    function selectClass500(idx) {
+      appState.activeClass500 = idx;
+      renderClassExplorer(`500-900`, CLASSES_500_900, idx, `selectClass500`);
+      saveState();
+    }
+
+    function renderClassExplorer(suffix, dataList, activeIdx, fnName) {
+      const tabsEl = document.getElementById(`tabs-${suffix}`);
+      const detailEl = document.getElementById(`detail-${suffix}`);
+      if (!tabsEl || !detailEl) return;
+
+      tabsEl.innerHTML = dataList.map((item, i) => `
+        <button type="button" class="class-pill-btn ${i === activeIdx ? `is-active` : ``}" onclick="${fnName}(${i})">
+          <span class="class-pill-num num-tabular">${item.code}</span>
+          <span class="class-pill-name">${item.name}</span>
+        </button>
+      `).join(``);
+
+      const cur = dataList[activeIdx] || dataList[0];
+      detailEl.innerHTML = `
+        <div class="story-icon-stage">
+          <i data-lucide="${cur.icon}" width="40" height="40" style="color: var(--primary);"></i>
+          <span class="story-code-big num-tabular">${cur.code}</span>
+          <span class="caption" style="font-weight: 700;">${cur.name}</span>
+        </div>
+        <div class="story-detail-body">
+          <div class="story-meta-row">
+            <span class="badge">${cur.code} ${cur.name}</span>
+            <span class="tag">故事記憶法</span>
+          </div>
+          <p class="prose">${cur.story}</p>
+          <p class="caption"><strong>常見書籍主題：</strong>${cur.topics}</p>
+          <p class="caption"><strong>代表書例：</strong>${cur.example}</p>
+        </div>
+      `;
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // LEVEL 4: RHYME BOARD
+    // =========================================================================
+    function setRhymeMode(mode) {
+      appState.rhymeMode = mode;
+      renderRhymeBoard();
+      saveState();
+    }
+
+    function tapRhymeCard(idx, btnEl) {
+      const item = RHYME_ITEMS[idx];
+      if (!item) return;
+      playTone(item.freq);
+
+      if (btnEl) {
+        btnEl.classList.add(`is-playing`);
+        setTimeout(() => btnEl.classList.remove(`is-playing`), 350);
+        const kw = btnEl.querySelector(`.rhyme-keyword`);
+        if (kw && kw.classList.contains(`is-masked`)) {
+          kw.classList.remove(`is-masked`);
+          kw.textContent = item.key;
+        }
+      }
+    }
+
+    function renderRhymeBoard() {
+      const grid = document.getElementById(`rhyme-grid`);
+      const btnStudy = document.getElementById(`btn-rhyme-study`);
+      const btnChallenge = document.getElementById(`btn-rhyme-quiz`);
+      if (!grid || !btnStudy || !btnChallenge) return;
+
+      const isChallenge = appState.rhymeMode === `challenge`;
+      btnStudy.classList.toggle(`is-active`, !isChallenge);
+      btnChallenge.classList.toggle(`is-active`, isChallenge);
+
+      grid.innerHTML = RHYME_ITEMS.map((item, i) => `
+        <button type="button" class="rhyme-card" onclick="tapRhymeCard(${i}, this)">
+          <span class="rhyme-digit num-tabular">${item.digit}</span>
+          <span class="rhyme-text">
+            <span class="rhyme-lead">
+              ${item.lead}
+              <span class="rhyme-keyword ${isChallenge ? `is-masked` : ``}">${isChallenge ? `點我揭曉` : item.key}</span>
+            </span>
+          </span>
+        </button>
+      `).join(``);
+    }
+
+    // =========================================================================
+    // LEVEL 5: CALL NUMBER DECODER
+    // =========================================================================
+    function selectDecoderBook(idx) {
+      appState.decoderBookIdx = idx;
+      appState.decoderPartIdx = 0;
+      renderDecoder();
+      saveState();
+    }
+
+    function selectDecoderPart(partIdx) {
+      appState.decoderPartIdx = partIdx;
+      renderDecoder();
+      saveState();
+    }
+
+    function renderDecoder() {
+      const digitsRow = document.getElementById(`decoder-digits-row`);
+      const stepsGrid = document.getElementById(`decoder-steps-grid`);
+      if (!digitsRow || !stepsGrid) return;
+
+      DECODER_BOOKS.forEach((_, i) => {
+        const b = document.getElementById(`dec-book-${i}`);
+        if (b) b.classList.toggle(`is-active`, i === appState.decoderBookIdx);
+      });
+
+      const book = DECODER_BOOKS[appState.decoderBookIdx] || DECODER_BOOKS[0];
+      const activePart = appState.decoderPartIdx;
+
+      digitsRow.innerHTML = `
+        <span class="tag" style="margin-right: var(--space-sm);">${book.title}</span>
+        ${book.parts.map((p, i) => `
+          ${i === 2 && p.label.startsWith(`.`) ? `<span class="code-dot-sep">→</span>` : ``}
+          <button type="button" class="code-part-btn num-tabular ${i === activePart ? `is-active` : ``}" onclick="selectDecoderPart(${i})">
+            ${p.label}
+          </button>
+        `).join(``)}
+      `;
+
+      stepsGrid.innerHTML = book.parts.map((p, i) => `
+        <div class="decoder-step-box ${i === activePart ? `is-highlighted` : ``}">
+          <span class="caption" style="font-weight: 800; color: var(--primary);">${p.role}</span>
+          <strong class="subhead num-tabular">${p.label}</strong>
+          <p class="caption" style="color: var(--on-surface);">${p.desc}</p>
+        </div>
+      `).join(``);
+    }
+
+    // =========================================================================
+    // LEVEL 6: CLICKABLE BOOK LABEL (4 ELEMENTS)
+    // =========================================================================
+    function selectSpineSample(idx) {
+      appState.spineSampleIdx = idx;
+      renderBookLabelWorkspace();
+      saveState();
+    }
+
+    function selectLabelElement(idx) {
+      appState.labelElementIdx = idx;
+      if (!Array.isArray(appState.exploredLabelParts)) appState.exploredLabelParts = [0];
+      if (!appState.exploredLabelParts.includes(idx)) {
+        appState.exploredLabelParts.push(idx);
+      }
+      renderBookLabelWorkspace();
+      saveState();
+    }
+
+    function renderBookLabelWorkspace() {
+      const sample = SPINE_SAMPLES[appState.spineSampleIdx] || SPINE_SAMPLES[0];
+      const idx = appState.labelElementIdx;
+      const info = LABEL_ELEMENTS[idx] || LABEL_ELEMENTS[0];
+
+      [0, 1].forEach((i) => {
+        const sBtn = document.getElementById(`spine-sample-${i}`);
+        if (sBtn) sBtn.classList.toggle(`is-active`, i === appState.spineSampleIdx);
+      });
+
+      const spineTitle = document.getElementById(`spine-book-title`);
+      if (spineTitle) spineTitle.textContent = sample.title;
+
+      const explored = Array.isArray(appState.exploredLabelParts) ? appState.exploredLabelParts : [0];
+
+      for (let i = 0; i < 4; i++) {
+        const valEl = document.getElementById(`label-val-${i}`);
+        const btnEl = document.getElementById(`label-btn-${i}`);
+        if (valEl) valEl.textContent = sample.values[i];
+        if (btnEl) {
+          btnEl.classList.toggle(`is-active`, i === idx);
+          btnEl.classList.toggle(`is-explored`, i !== idx && explored.includes(i));
+        }
+      }
+
+      const badge = document.getElementById(`inspector-badge`);
+      const countEl = document.getElementById(`label-explored-count`);
+      const titleEl = document.getElementById(`inspector-title`);
+      const descEl = document.getElementById(`inspector-desc`);
+      const exEl = document.getElementById(`inspector-example`);
+      const noteEl = document.getElementById(`inspector-example-note`);
+      const pillsEl = document.getElementById(`label-checklist-pills`);
+
+      if (badge) badge.textContent = `書標第 ${idx + 1} 要素`;
+      if (countEl) countEl.textContent = `已點選認識：${explored.length} / 4 項`;
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+      if (exEl) exEl.textContent = sample.values[idx];
+      if (noteEl) noteEl.textContent = sample.notes[idx];
+
+      if (pillsEl) {
+        pillsEl.innerHTML = LABEL_ELEMENTS.map((el, i) => {
+          const isDone = explored.includes(i);
+          return `<span class="tag ${isDone ? `tag-positive` : ``}">${el.name}${isDone ? ` ✓` : ``}</span>`;
+        }).join(``);
+      }
+    }
+
+    // =========================================================================
+    // LEVEL 7: Z-SHELF ANIMATION & MISSION ARENA
+    // =========================================================================
+    function playZShelfAnimation() {
+      if (zAnimTimer) clearInterval(zAnimTimer);
+      let step = 0;
+      const statusEl = document.getElementById(`z-anim-status`);
+
+      for (let i = 0; i < 8; i++) {
+        const slot = document.getElementById(`z-slot-${i}`);
+        if (slot) slot.classList.remove(`is-step-active`);
+      }
+
+      function highlightStep() {
+        for (let i = 0; i < 8; i++) {
+          const slot = document.getElementById(`z-slot-${i}`);
+          if (slot) slot.classList.toggle(`is-step-active`, i === step);
+        }
+        if (statusEl) {
+          statusEl.textContent = step < 4
+            ? `第一層由左向右找：目前看第 ${step + 1} 本！`
+            : `第一層看完換下一層從最左邊開始：目前看第 ${step + 1} 本！`;
+        }
+        step++;
+        if (step >= 8) {
+          clearInterval(zAnimTimer);
+          zAnimTimer = null;
+          setTimeout(() => {
+            for (let i = 0; i < 8; i++) {
+              const slot = document.getElementById(`z-slot-${i}`);
+              if (slot) slot.classList.remove(`is-step-active`);
+            }
+            if (statusEl) statusEl.textContent = `示範完成！這就是書架「由小到大、Z 字型走向」的秘密！`;
+          }, 900);
+        }
+      }
+
+      highlightStep();
+      zAnimTimer = setInterval(highlightStep, 650);
+    }
+
+    function attemptMissionBook(bookId, btnEl) {
+      const mIdx = appState.missionIndex;
+      const mission = MISSIONS[mIdx];
+      const fb = document.getElementById(`mission-feedback`);
+      if (!mission || !fb) return;
+
+      if (bookId === mission.targetId) {
+        if (btnEl) btnEl.classList.add(`is-correct`);
+        if (!Array.isArray(appState.completedMissions)) appState.completedMissions = [];
+        if (!appState.completedMissions.includes(mIdx)) {
+          appState.completedMissions.push(mIdx);
+        }
+
+        fb.className = `feedback-banner is-visible is-positive`;
+        if (mIdx < MISSIONS.length - 1) {
+          fb.textContent = `太厲害了！成功找到目標書籍，準備挑戰下一個任務！`;
+          setTimeout(() => {
+            appState.missionIndex = mIdx + 1;
+            renderMissionArena();
+            saveState();
+          }, 900);
+        } else {
+          fb.textContent = `恭喜完成所有 3 個「我是分類高手」找書任務！接著完成下方第 7 關小試身手吧！`;
+          renderMissionArena();
+          saveState();
+        }
+      } else {
+        if (btnEl) {
+          btnEl.classList.add(`is-wrong`);
+          setTimeout(() => btnEl.classList.remove(`is-wrong`), 650);
+        }
+        fb.className = `feedback-banner is-visible is-error`;
+        fb.textContent = `這本不是喔！提示：${mission.hint}`;
+      }
+    }
+
+    function renderMissionArena() {
+      const promptEl = document.getElementById(`mission-prompt`);
+      const badgeEl = document.getElementById(`mission-score-badge`);
+      const gridEl = document.getElementById(`mission-cabinets-grid`);
+      if (!promptEl || !badgeEl || !gridEl) return;
+
+      const completed = Array.isArray(appState.completedMissions) ? appState.completedMissions : [];
+      const allDone = completed.length >= MISSIONS.length;
+      const curMission = MISSIONS[appState.missionIndex] || MISSIONS[0];
+
+      promptEl.textContent = allDone
+        ? `任務全數完成！你已經掌握圖書館實戰找書技巧！`
+        : curMission.prompt;
+      badgeEl.textContent = `已完成任務：${completed.length} / ${MISSIONS.length}`;
+
+      gridEl.innerHTML = MISSION_CABINETS.map((cab) => `
+        <div class="cabinet-card">
+          <span class="cabinet-range-badge num-tabular">${cab.range}</span>
+          <div class="cabinet-books-list">
+            ${cab.books.map((b) => {
+              const isSolvedTarget = completed.some((idx) => MISSIONS[idx] && MISSIONS[idx].targetId === b.id);
+              return `
+                <button type="button" class="shelf-book-btn ${isSolvedTarget ? `is-correct` : ``}" onclick="attemptMissionBook('${b.id}', this)">
+                  <span class="mini-book-code num-tabular">${b.code}</span>
+                  <span class="mini-book-title">${b.title}</span>
+                </button>
+              `;
+            }).join(``)}
+          </div>
+        </div>
+      `).join(``);
+    }
+
+    // =========================================================================
+    // QUIZZES ("小試身手" WITH INSTANT FEEDBACK, HINT & RETRY)
+    // =========================================================================
+    function answerQuiz(levelNum, qId, optIndex) {
+      const list = QUIZZES[levelNum];
+      if (!list) return;
+      const q = list.find((item) => item.id === qId);
+      if (!q) return;
+
+      appState.quizAnswers[qId] = optIndex;
+      renderQuizBox(levelNum);
+      updateProgressAndCertificate();
+      saveState();
+    }
+
+    function toggleQuizHint(levelNum, qId) {
+      appState.quizHints[qId] = !appState.quizHints[qId];
+      renderQuizBox(levelNum);
+      saveState();
+    }
+
+    function retryQuiz(levelNum, qId) {
+      delete appState.quizAnswers[qId];
+      renderQuizBox(levelNum);
+      updateProgressAndCertificate();
+      saveState();
+    }
+
+    function isLevelPassed(levelNum) {
+      const list = QUIZZES[levelNum] || [];
+      return list.length > 0 && list.every((q) => appState.quizAnswers[q.id] === q.correctIndex);
+    }
+
+    function renderQuizBox(levelNum) {
+      const box = document.getElementById(`quiz-box-${levelNum}`);
+      const list = QUIZZES[levelNum];
+      if (!box || !list) return;
+
+      const passed = isLevelPassed(levelNum);
+      box.innerHTML = `
+        <div class="quiz-header">
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <span class="badge">小試身手｜第 ${levelNum} 關隨堂檢核</span>
+          </div>
+          <span class="tag ${passed ? `tag-positive` : ``}">
+            ${passed ? `本關檢核通過` : `完成作答即可過關`}
+          </span>
+        </div>
+        ${list.map((q, qi) => {
+          const chosen = appState.quizAnswers[q.id];
+          const hasChosen = typeof chosen === `number`;
+          const isCorrect = hasChosen && chosen === q.correctIndex;
+          const showHint = Boolean(appState.quizHints[q.id]);
+
+          return `
+            <div class="quiz-item">
+              <strong class="subhead">${list.length > 1 ? `第 ${qi + 1} 題：` : ``}${q.question}</strong>
+              <div class="quiz-options-grid">
+                ${q.options.map((opt, oi) => {
+                  let cls = `quiz-opt-btn`;
+                  if (hasChosen && oi === chosen) {
+                    cls += oi === q.correctIndex ? ` is-correct` : ` is-wrong`;
+                  }
+                  return `
+                    <button type="button" class="${cls}" ${isCorrect ? `disabled` : ``} onclick="answerQuiz(${levelNum}, '${q.id}', ${oi})">
+                      <span>${opt}</span>
+                      ${hasChosen && oi === chosen && oi === q.correctIndex ? `<i data-lucide="check-circle-2" width="18" height="18"></i>` : ``}
+                    </button>
+                  `;
+                }).join(``)}
+              </div>
+
+              <div class="quiz-actions-row">
+                <button type="button" class="btn btn-soft" onclick="toggleQuizHint(${levelNum}, '${q.id}')">
+                  <i data-lucide="lightbulb" width="18" height="18"></i>
+                  ${showHint ? `收起提示` : `看提示`}
+                </button>
+                ${hasChosen && !isCorrect ? `
+                  <button type="button" class="btn btn-primary" onclick="retryQuiz(${levelNum}, '${q.id}')">
+                    <i data-lucide="rotate-ccw" width="18" height="18"></i>
+                    再試一次
+                  </button>
+                ` : ``}
+              </div>
+
+              <div class="hint-drawer ${showHint ? `is-visible` : ``}">
+                提示：${q.hint}
+              </div>
+
+              <div class="feedback-banner ${hasChosen ? (isCorrect ? `is-visible is-positive` : `is-visible is-error`) : ``}" role="status">
+                ${hasChosen ? (isCorrect ? q.explain : `再想想看喔！可以點選「看提示」幫忙，再按「再試一次」！`) : ``}
+              </div>
+            </div>
+          `;
+        }).join(``)}
+      `;
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // PROGRESS TRACKER & CERTIFICATE
+    // =========================================================================
+    function updateStudentInfo() {
+      const classInput = document.getElementById(`input-student-class`);
+      const nameInput = document.getElementById(`input-student-name`);
+      if (classInput) appState.studentClass = classInput.value;
+      if (nameInput) appState.studentName = nameInput.value;
+      renderCertificateDisplay();
+      saveState();
+    }
+
+    function renderCertificateDisplay() {
+      const classDisp = document.getElementById(`cert-display-class`);
+      const nameDisp = document.getElementById(`cert-display-name`);
+      const safeClass = typeof appState.studentClass === `string` ? appState.studentClass.trim() : ``;
+      const safeName = typeof appState.studentName === `string` ? appState.studentName.trim() : ``;
+      if (classDisp) {
+        classDisp.textContent = safeClass ? safeClass : `國小中年級`;
+      }
+      if (nameDisp) {
+        nameDisp.textContent = safeName ? safeName : `小小閱讀探險家`;
+      }
+    }
+
+    function updateProgressAndCertificate() {
+      let passedCount = 0;
+      const starsHtml = [];
+
+      for (let lvl = 1; lvl <= 7; lvl++) {
+        const done = isLevelPassed(lvl);
+        if (done) passedCount++;
+
+        const statusPill = document.getElementById(`status-level-${lvl}`);
+        if (statusPill) {
+          statusPill.textContent = done ? `第 ${lvl} 關已通過 ✓` : `尚未完成小試身手`;
+          statusPill.classList.toggle(`is-complete`, done);
+        }
+
+        const navPill = document.getElementById(`nav-pill-${lvl}`);
+        if (navPill) navPill.classList.toggle(`is-done`, done);
+
+        starsHtml.push(`
+          <span class="cert-star-chip ${done ? `is-earned` : ``}">
+            第 ${lvl} 關${done ? ` ✓` : ` 待挑戰`}
+          </span>
+        `);
+      }
+
+      const countEl = document.getElementById(`progress-count`);
+      const barEl = document.getElementById(`overall-progressbar`);
+      const fillEl = document.getElementById(`overall-progress-fill`);
+      const pct = Math.round((passedCount / 7) * 100);
+
+      if (countEl) countEl.textContent = `${passedCount} / 7`;
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(passedCount));
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      const starsRow = document.getElementById(`cert-stars-row`);
+      if (starsRow) starsRow.innerHTML = starsHtml.join(``);
+
+      const unlockPill = document.getElementById(`cert-unlock-pill`);
+      const certMsg = document.getElementById(`cert-status-message`);
+      const certNav = document.getElementById(`nav-pill-cert`);
+      if (passedCount === 7) {
+        if (unlockPill) {
+          unlockPill.textContent = `7 關全數通關！證書已解鎖`;
+          unlockPill.classList.add(`is-complete`);
+        }
+        if (certMsg) {
+          certMsg.textContent = `太棒了！你已經通過全部 7 關的「小試身手」挑戰！快輸入你的姓名並下載或列印專屬證書吧！`;
+        }
+        if (certNav) certNav.classList.add(`is-done`);
+      } else {
+        if (unlockPill) {
+          unlockPill.textContent = `已完成 ${passedCount} / 7 關`;
+          unlockPill.classList.remove(`is-complete`);
+        }
+        if (certMsg) {
+          certMsg.textContent = `目前已完成 ${passedCount} / 7 關。輸入你的班級座號與姓名即可預覽證書，完成全部 7 關就能獲得滿星通關認證！`;
+        }
+        if (certNav) certNav.classList.remove(`is-done`);
+      }
+    }
+
+    // Inline 2-step reset (no confirm())
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" width="18" height="18"></i> 再點一次確認清除進度`;
+        if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="18" height="18"></i> 重新開始學習`;
+            if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="18" height="18"></i> 重新開始學習`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      const classInput = document.getElementById(`input-student-class`);
+      const nameInput = document.getElementById(`input-student-name`);
+      if (classInput) classInput.value = ``;
+      if (nameInput) nameInput.value = ``;
+      renderAll();
+      saveState();
+    }
+
+    // =========================================================================
+    // CERTIFICATE EXPORT (PNG VIA CANVAS & PRINT)
+    // =========================================================================
+    function printCertificate() {
+      const fb = document.getElementById(`cert-action-feedback`);
+      if (fb) fb.textContent = `正在開啟列印預覽…`;
+      window.print();
+    }
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function downloadCertificatePng() {
+      const fb = document.getElementById(`cert-action-feedback`);
+      const safeName = typeof appState.studentName === `string` ? appState.studentName.trim() : ``;
+      const safeClass = typeof appState.studentClass === `string` ? appState.studentClass.trim() : ``;
+      const nameText = safeName ? safeName : `小小閱讀探險家`;
+      const classText = safeClass ? safeClass : `國小中年級`;
+      const dateEl = document.getElementById(`cert-date-text`);
+      const dateStr = dateEl ? dateEl.textContent : `2026 年 12 月 11 日`;
+
+      let passedCount = 0;
+      for (let i = 1; i <= 7; i++) {
+        if (isLevelPassed(i)) passedCount++;
+      }
+
+      const canvas = document.createElement(`canvas`);
+      canvas.width = 1600;
+      canvas.height = 1120;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      const cBg = getCssToken(`--background`);
+      const cWhite = getCssToken(`--surface-container-low`);
+      const cInk = getCssToken(`--on-surface`);
+      const cPrimary = getCssToken(`--primary`);
+      const cPrimarySoft = getCssToken(`--primary-container`);
+      const cSecondary = getCssToken(`--secondary`);
+      const cPositive = getCssToken(`--positive`);
+      const cPositiveBg = getCssToken(`--positive-container`);
+      const cSurface = getCssToken(`--surface-container`);
+
+      // Background
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Outer rounded border
+      ctx.fillStyle = cWhite;
+      ctx.strokeStyle = cPrimary;
+      ctx.lineWidth = 14;
+      roundRectPath(ctx, 48, 48, 1504, 1024, 48);
+      ctx.fill();
+      ctx.stroke();
+
+      // Inner dashed border
+      ctx.save();
+      ctx.strokeStyle = cSecondary;
+      ctx.lineWidth = 5;
+      ctx.setLineDash([16, 12]);
+      roundRectPath(ctx, 84, 84, 1432, 952, 32);
+      ctx.stroke();
+      ctx.restore();
+
+      // Top badge pill
+      ctx.fillStyle = cPrimarySoft;
+      roundRectPath(ctx, 510, 140, 580, 56, 28);
+      ctx.fill();
+      ctx.fillStyle = cInk;
+      ctx.font = `700 26px "Noto Sans TC", "DM Sans", sans-serif`;
+      ctx.textAlign = `center`;
+      ctx.fillText(`國小圖書館利用教育｜圖1-2-1 通關認證`, 800, 178);
+
+      // Certificate Title
+      ctx.fillStyle = cInk;
+      ctx.font = `900 66px "Noto Sans TC", "DM Sans", sans-serif`;
+      ctx.fillText(`圖書館分類高手 學習完成證書`, 800, 290);
+
+      // Subtitle & Class
+      ctx.fillStyle = cSecondary;
+      ctx.font = `700 32px "Noto Sans TC", "DM Sans", sans-serif`;
+      ctx.fillText(`茲證明  ${classText}  學生`, 800, 376);
+
+      // Student Name
+      ctx.fillStyle = cPrimary;
+      ctx.font = `900 72px "Noto Sans TC", "DM Sans", sans-serif`;
+      ctx.fillText(nameText, 800, 482);
+
+      // Underline under name
+      ctx.strokeStyle = cPrimarySoft;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(520, 508);
+      ctx.lineTo(1080, 508);
+      ctx.stroke();
+
+      // Body copy
+      ctx.fillStyle = cInk;
+      ctx.font = `500 30px "Noto Sans TC", "DM Sans", sans-serif`;
+      ctx.fillText(`已完成《認識圖書館資源的分類方法》自主學習課程`, 800, 588);
+      ctx.fillText(`認識中文圖書十大分類、讀懂書標四要素，並學會 Z 字型找書法！`, 800, 640);
+
+      // 7 Level Pills
+      const pillW = 166;
+      const gap = 16;
+      const totalW = 7 * pillW + 6 * gap;
+      const startX = (1600 - totalW) / 2;
+      for (let i = 1; i <= 7; i++) {
+        const done = isLevelPassed(i);
+        const px = startX + (i - 1) * (pillW + gap);
+        ctx.fillStyle = done ? cPositiveBg : cSurface;
+        roundRectPath(ctx, px, 710, pillW, 52, 26);
+        ctx.fill();
+        ctx.fillStyle = done ? cPositive : cInk;
+        ctx.font = `700 22px "Noto Sans TC", "DM Sans", sans-serif`;
+        ctx.fillText(`第 ${i} 關${done ? ` ✓` : ``}`, px + pillW / 2, 744);
+      }
+
+      // Date & Progress
+      ctx.textAlign = `left`;
+      ctx.fillStyle = cSecondary;
+      ctx.font = `700 24px "Noto Sans TC", "DM Sans", sans-serif`;
+      ctx.fillText(`通關進度：${passedCount} / 7 關`, 180, 880);
+      ctx.fillStyle = cInk;
+      ctx.font = `700 28px "Noto Sans TC", "DM Sans", sans-serif`;
+      ctx.fillText(`頒發日期：${dateStr}`, 180, 932);
+
+      // Seal on bottom right
+      ctx.save();
+      ctx.translate(1320, 890);
+      ctx.fillStyle = cPrimarySoft;
+      ctx.strokeStyle = cPrimary;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(0, 0, 82, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = cWhite;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(0, 0, 64, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = `center`;
+      ctx.fillStyle = cPrimary;
+      ctx.font = `900 26px "Noto Sans TC", "DM Sans", sans-serif`;
+      ctx.fillText(`分類高手`, 0, -6);
+      ctx.fillStyle = cSecondary;
+      ctx.font = `800 22px "Noto Sans TC", "DM Sans", sans-serif`;
+      ctx.fillText(`認證章`, 0, 28);
+      ctx.restore();
+
+      let dataUrl = ``;
+      try {
+        dataUrl = typeof canvas.toDataURL === `function` ? canvas.toDataURL(`image/png`) : ``;
+      } catch (e) {
+        dataUrl = ``;
+      }
+      if (typeof dataUrl !== `string` || !dataUrl.includes(`,`)) {
+        if (fb) fb.textContent = `目前瀏覽環境無法直接匯出 PNG 圖檔，請改用「列印學習證書」保存或列印！`;
+        return;
+      }
+      const base64Content = dataUrl.split(`,`)[1];
+      const safeFileName = `圖書館分類高手證書_${nameText}.png`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: base64Content,
+          contentType: `image/png`,
+          encoding: `base64`,
+          filename: safeFileName
+        });
+      } else {
+        const a = document.createElement(`a`);
+        a.href = dataUrl;
+        a.download = safeFileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      if (fb) fb.textContent = `已為「${nameText}」產生證書圖檔並開始下載！`;
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // =========================================================================
+    // RENDER ALL & INITIALIZATION
+    // =========================================================================
+    function renderAll() {
+      renderSoundToggle();
+      renderLevel1Shelf();
+      renderClassExplorer(`000-400`, CLASSES_000_400, appState.activeClass000, `selectClass000`);
+      renderClassExplorer(`500-900`, CLASSES_500_900, appState.activeClass500, `selectClass500`);
+      renderRhymeBoard();
+      renderDecoder();
+      renderBookLabelWorkspace();
+      renderMissionArena();
+      for (let i = 1; i <= 7; i++) {
+        renderQuizBox(i);
+      }
+
+      const classInput = document.getElementById(`input-student-class`);
+      const nameInput = document.getElementById(`input-student-name`);
+      if (classInput) classInput.value = appState.studentClass || ``;
+      if (nameInput) nameInput.value = appState.studentName || ``;
+
+      renderCertificateDisplay();
+      updateProgressAndCertificate();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function initApp() {
+      await loadState();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
